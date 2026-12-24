@@ -1,0 +1,12 @@
+
+target/
+dbt_packages/
+logs/
+.env
+
+venvyw/
+target/
+dbt_packages/
+logs/
+profiles.yml
+.env

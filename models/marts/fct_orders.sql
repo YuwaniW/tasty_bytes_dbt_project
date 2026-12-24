@@ -11,7 +11,7 @@ with orders as (
     select *
     from {{ ref('stg_orders') }}
     {% if is_incremental() %}
-    where order_ts > (select dateadd(day, -3, max(order_ts)) from {{ this }})
+        where order_ts > (select dateadd(day, -3, max(order_ts)) from {{ this }})
     {% endif %}
 
 ),
@@ -60,6 +60,7 @@ left join items i
 left join trucks t
     on o.truck_id = t.truck_id
 left join customers c
-    on o.customer_id = c.customer_id
-    and o.order_ts >= c.valid_from
-    and o.order_ts < coalesce(c.valid_to, '9999-12-31'::timestamp)
+    on
+        o.customer_id = c.customer_id
+        and o.order_ts >= c.valid_from
+        and o.order_ts < coalesce(c.valid_to, '9999-12-31'::timestamp)

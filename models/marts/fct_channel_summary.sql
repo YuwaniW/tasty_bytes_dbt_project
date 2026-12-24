@@ -1,4 +1,3 @@
-
 select
     order_channel,
     count(*) as order_count,

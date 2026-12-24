@@ -13,4 +13,3 @@ select
     order_total
 from {{ source('tasty_bytes', 'order_header') }}
 where order_ts >= '{{ var("start_date") }}'
-
